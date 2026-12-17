@@ -145,6 +145,15 @@ def test_disallowed_page_is_never_fetched(site: FakeSite, tmp_path: Path):
 	assert stats.blocked == 1
 
 
+def test_disallowed_page_is_not_logged_as_visited(site: FakeSite, tmp_path: Path,
+											capsys: pytest.CaptureFixture[str]):
+	site.robots[ROOT + "robots.txt"] = (200, b"User-agent: *\nDisallow: /p2")
+	crawl(ROOT, tmp_path, recursive=True, max_depth=1)
+	out = capsys.readouterr().out
+	assert f"visiting: {ROOT}p1" in out
+	assert f"visiting: {ROOT}p2" not in out
+
+
 def test_disallowed_image_is_never_downloaded(site: FakeSite, tmp_path: Path):
 	site.robots[ROOT + "robots.txt"] = (200, b"User-agent: *\nDisallow: /b.jpg")
 	stats = crawl(ROOT, tmp_path, recursive=True, max_depth=1)

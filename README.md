@@ -21,6 +21,7 @@ Both are written in Python. As the subject requires, nothing relies on `wget` or
 ### Installation
 
 Clone the repository and run:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -213,7 +214,7 @@ The alerts were nonetheless fixed by upgrading. The patched versions require Pyt
 
 ## Testing
 
-129 tests, run with `pytest`. None of them uses the network.
+130 tests, run with `pytest`. None of them uses the network.
 
 | File | Covers |
 |------|--------|
@@ -245,7 +246,6 @@ The alerts were nonetheless fixed by upgrading. The patched versions require Pyt
 - **Percent-encoded characters are not decoded** in robots.txt matching: `/%7Euser` and `/~user` are treated as different paths.
 - **Sequential crawl.** One request at a time.
 - **Global throttle.** The delay is measured from the last request to *any* host. This is sometimes slower than needed.
-- The `visiting` line is printed before the robots.txt check, so a blocked page still appears as visited in the log.
 
 ---
 

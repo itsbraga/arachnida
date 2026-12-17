@@ -65,7 +65,6 @@ class _Crawler:
 	def run(self) -> None:
 		while self.queue:
 			url, depth = self.queue.popleft()
-			info("crawler", f"depth={depth} visiting: {url}")
 
 			page = self._fetch_page(url, depth)
 			if page is None:
@@ -89,6 +88,8 @@ class _Crawler:
 		if not self._robots_allow(url):
 			return None
 
+		info("crawler", f"depth={depth} visiting: {url}")
+
 		page = fetch(url)
 		if page is None:
 			return None
@@ -110,6 +111,7 @@ class _Crawler:
 		Requests has already followed the redirect: a rejected page is simply not used.
 		"""
 		info("crawler", f"redirected: {url} -> {final_url}")
+
 		if depth == 0:
 			self.root = final_url		# the start URL itself moved: the scope follows it
 		elif not is_in_scope(final_url, self.root):
@@ -117,6 +119,7 @@ class _Crawler:
 			return False
 		elif final_url in self.visited:
 			return False
+
 		self.visited.add(final_url)
 
 		return self._robots_allow(final_url)
@@ -152,6 +155,7 @@ class _Crawler:
 		image = fetch_image(image_url)
 		if image is None:
 			return
+
 		content, fmt = image
 
 		content_hash = hashlib.sha256(content).hexdigest()
